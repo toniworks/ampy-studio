@@ -40,7 +40,7 @@
       channelVerdict =
         avg < 0.001
           ? { label: "Kanaltrennung", value: "beide Kanäle identisch", status: "fail",
-              hint: "Das Gerät liefert vermutlich nur Mono (verdoppelt). Bitte nur in EIN Mikro sprechen und erneut prüfen." }
+              hint: "Das Gerät liefert nur Mono (verdoppelt). Beim eingebauten Mikrofon ist das normal – für den echten Test Interface oder USB-Mikro anschließen und nur in EIN Mikro sprechen." }
           : { label: "Kanaltrennung", value: "Kanäle unterscheiden sich ✔", status: "ok",
               hint: "Zum Gegentest abwechselnd nur in Mikro 1 bzw. Mikro 2 sprechen – nur ein Balken sollte ausschlagen." };
     }

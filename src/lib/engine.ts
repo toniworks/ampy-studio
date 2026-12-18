@@ -54,7 +54,12 @@ export class Engine {
   /** Must be called from a user gesture (iOS). */
   async ensureContext() {
     if (!this.ctx) {
-      this.ctx = new AudioContext({ latencyHint: "interactive" });
+      // 48 kHz is the native rate of almost every interface and of iOS; avoids resampling.
+      try {
+        this.ctx = new AudioContext({ latencyHint: "interactive", sampleRate: 48000 });
+      } catch {
+        this.ctx = new AudioContext({ latencyHint: "interactive" });
+      }
       await this.ctx.audioWorklet.addModule(new URL("worklets/tap.js", document.baseURI).href);
     }
     if (this.ctx.state !== "running") await this.ctx.resume();
