@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/dsp/
+.DS_Store
+*.log

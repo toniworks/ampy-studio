@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Ampy Studio</title>
+  <rect width="512" height="512" rx="112" fill="#e2702a"/>
+  <rect x="72" y="104" width="368" height="304" rx="48" fill="#4a3326"/>
+  <rect x="104" y="136" width="304" height="160" rx="24" fill="#f6ecd6"/>
+  <g stroke="#4a3326" stroke-width="10" stroke-linecap="round" opacity=".85">
+    <path d="M136 168v96M168 168v96M200 168v96M232 168v96M264 168v96M296 168v96M328 168v96M360 168v96M376 168v96" opacity=".25"/>
+  </g>
+  <g fill="#4a3326">
+    <circle cx="200" cy="216" r="44"/>
+    <circle cx="312" cy="216" r="44"/>
+  </g>
+  <g fill="#f6ecd6">
+    <circle cx="200" cy="216" r="12"/>
+    <circle cx="312" cy="216" r="12"/>
+  </g>
+  <g fill="#e2702a">
+    <circle cx="144" cy="352" r="22"/>
+    <circle cx="216" cy="352" r="22"/>
+    <circle cx="288" cy="352" r="22"/>
+  </g>
+  <circle cx="368" cy="352" r="14" fill="#e6b33a"/>
+</svg>
