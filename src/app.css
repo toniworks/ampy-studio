@@ -26,3 +26,11 @@ button:disabled { opacity: 0.5; cursor: default; }
 input[type="range"] { width: 100%; accent-color: var(--orange); min-height: 2rem; }
 input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: var(--orange); }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+:root {
+  --lane1: #fbf4e4;
+  --lane2: #f3e8cf;
+  --clip: #f0c9a4;
+  --wave: #4a3326;
+  --sel: rgba(43, 122, 115, 0.28);
+}
+a { color: var(--teal); }

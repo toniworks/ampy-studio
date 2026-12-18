@@ -9,12 +9,30 @@ Schlanke Podcast-App für **Windows, iPad und Android** – als Progressive Web 
 - Mini-Mischpult
 - Export als WAV, MP3, AAC/M4A
 
-> **Stand: Phase 0 – Geräte-Check.** Die aktuelle Version prüft, ob ein Gerät alles kann, was Ampy Studio braucht.
+> **Stand: Phase 1** – aufnehmen, Marker setzen, schneiden, als WAV exportieren.
 > Fahrplan: [docs/ROADMAP.md](docs/ROADMAP.md)
+
+## Bedienung
+
+| Aktion | Touch | Tastatur |
+|---|---|---|
+| Position setzen | auf die Zeitleiste tippen | Pos1 / Ende |
+| Bereich auswählen | mit einem Finger ziehen | mit der Maus ziehen |
+| Scrollen / Zoomen | zwei Finger ziehen / auseinanderziehen | Mausrad / Strg + Mausrad, `+` `−` `0` |
+| Abspielen / Pause | ▶ | Leertaste |
+| Aufnahme | ● | R |
+| Marker Schnitt / Highlight / Kapitel | farbige Knöpfe | M / H / K |
+| Zum vorigen / nächsten Marker | ◀︎❘ / ❘▶︎ | ← / → |
+| Auswahl löschen | ✂ Löschen | Entf |
+| Teilen an Position | ⫶ Teilen | S |
+| Alle Spuren / einzelne Spur | Umschalter | A |
+| Rückgängig / Wiederholen | ↶ / ↷ | Strg+Z / Strg+Umschalt+Z |
+
+Löschen auf **allen Spuren** schließt die Lücke, auf **einer Spur** entsteht Stille (z. B. für ein Husten).
 
 ## Geräte-Check benutzen
 
-1. Seite öffnen (GitHub Pages, siehe Repo-Beschreibung).
+1. In der App unten auf „Geräte-Check“ tippen.
 2. Auf iPad/Android: **Teilen → Zum Home-Bildschirm** und die App von dort starten.
 3. Interface oder USB-Mikro anschließen, **Kopfhörer aufsetzen**.
 4. Schritte 1–6 durchgehen, dann den **Bericht kopieren**.
@@ -26,6 +44,7 @@ npm install
 npm run dev      # Entwicklungsserver (auch im LAN erreichbar)
 npm run build    # Produktions-Build nach dist/
 npm run check    # Typprüfung
+npm test         # Unit-Tests (Schnittlogik)
 ```
 
 Effekte liegen als [Faust](https://faust.grame.fr)-Code in `dsp/`. `npm run dsp` übersetzt sie nach WebAssembly
@@ -34,13 +53,17 @@ Effekte liegen als [Faust](https://faust.grame.fr)-Code in `dsp/`. `npm run dsp`
 ### Aufbau
 
 ```
-dsp/                Faust-Effekte (→ WebAssembly)
-public/worklets/    AudioWorklets (Pegel, Aufnahme)
-src/lib/engine.ts   Audio-Graph: Eingang → Effekte → Mithören, Aufnahme
-src/lib/bench.ts    Leistungstest (Offline-Rendering)
-src/lib/caps.ts     Geräte- und Browser-Prüfungen
-src/App.svelte      Oberfläche des Geräte-Checks
+dsp/                      Faust-Effekte (→ WebAssembly)
+public/worklets/          AudioWorklets: tap.js (Pegel + Aufnahme), player.js (Wiedergabe)
+src/lib/project/          Projektmodell und Schnittlogik (reine Funktionen, mit Tests)
+src/lib/storage/          Speicher-Worker (OPFS): Aufnahme, Wellenform, Wiedergabe-Mix, Export
+src/lib/audio/            Audio-Engine des Editors, Mix-Funktion
+src/routes/               Projektliste, Editor, Geräte-Check
+src/components/editor/    Zeitleiste (Canvas, Touch-Gesten)
 ```
+
+Audiodaten laufen nie über den UI-Thread: Das Aufnahme-Worklet schreibt per MessagePort direkt in den
+Speicher-Worker, der Speicher-Worker streamt den Mix direkt ins Wiedergabe-Worklet.
 
 ## Lizenz
 

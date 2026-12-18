@@ -18,19 +18,29 @@ Schlanke Podcast-App als PWA für Windows, iPad und Android, auch für schwache 
 
 ## Phasen
 
-### Phase 0 – Geräte-Check ✅ (in Arbeit: Tests auf echten Geräten)
+### Phase 0 – Geräte-Check ✅
 - [x] Zwei Eingangskanäle erkennen, Pegelanzeigen, Kanaltrennung prüfen
 - [x] Live-Effektkette (Gate → Kompressor → Gain) per Faust/WebAssembly
 - [x] Leistungstest (Offline-Rendering mit 1/4/8 Ketten)
 - [x] Aufnahme-Test mit WAV-Export (24 Bit)
 - [x] OPFS, Wake Lock, Codecs, Speicherkontingent
-- [ ] Ergebnisse von L14, iPad 7 und Smartphone auswerten
+- [x] iPad 7 (Safari, installiert): alle Voraussetzungen erfüllt
+- [ ] Interface/USB-Mikro mit 2 Kanälen am iPad testen
+- [ ] L14 und Smartphone testen
 
-### Phase 1 – Erste nutzbare Version
-- Zwei Spuren aufnehmen (direkt in OPFS, absturzsicher in Blöcken)
-- Marker per Taste/Tippen während Aufnahme und Wiedergabe
-- Wellenform, Wiedergabe, Schneiden/Löschen (mit Lückenschluss), Undo
-- Projekte speichern und öffnen, WAV-Export
+### Phase 1 – Erste nutzbare Version ✅
+- [x] Projekte anlegen, öffnen, umbenennen, löschen
+- [x] Zwei Spuren aufnehmen – direkt in OPFS, absturzsicher (Wiederherstellung nach Abbruch)
+- [x] Marker mit Kategorien (Schnitt/Highlight/Kapitel) während Aufnahme und Wiedergabe, mit Notiz
+- [x] Wellenform, Streaming-Wiedergabe, von Marker zu Marker springen
+- [x] Schnitt: Auswahl über alle Spuren (Rest rückt nach) oder eine Spur (wird zu Stille), Teilen, Undo/Redo
+- [x] Touch-Gesten (Tippen, Ziehen, Pinch-Zoom) und Tastenkürzel
+- [x] Export als WAV (Stereo-Mix, 24 Bit)
+
+Entscheidungen Phase 1:
+- Schnitte auf **allen** Spuren schließen die Lücke, auf **einer** Spur entsteht Stille – so bleiben die Spuren synchron.
+- Neue Aufnahmen werden ans Ende angehängt.
+- Clip-Kanten bekommen automatisch 4-ms-Blenden gegen Knackser.
 
 ### Phase 2 – Klang & Mischpult
 - Effektkette pro Spur: Noise Gate, 4-Band-EQ, De-Esser, Multiband-Kompressor

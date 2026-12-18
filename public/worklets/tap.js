@@ -8,7 +8,10 @@ class AmpyTap extends AudioWorkletProcessor {
     this.chunk = null;
     this.pos = 0;
     this.resetMeter();
+    // PCM goes to `sink` (the storage worker) when connected, else to the node's own port.
+    this.sink = null;
     this.port.onmessage = (e) => {
+      if (e.data.cmd === "sink") this.sink = e.data.port;
       if (e.data.cmd === "rec") {
         if (!e.data.on && this.recording) this.flush(true);
         this.recording = e.data.on;
@@ -29,11 +32,11 @@ class AmpyTap extends AudioWorkletProcessor {
   flush(final) {
     if (this.chunk && this.pos > 0) {
       const out = this.chunk.map((c) => c.slice(0, this.pos));
-      this.port.postMessage({ type: "pcm", channels: out }, out.map((c) => c.buffer));
+      (this.sink || this.port).postMessage({ type: "pcm", channels: out }, out.map((c) => c.buffer));
     }
     this.chunk = null;
     this.pos = 0;
-    if (final) this.port.postMessage({ type: "recdone" });
+    if (final) (this.sink || this.port).postMessage({ type: "recdone" });
   }
 
   process(inputs) {

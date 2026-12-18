@@ -1,5 +1,5 @@
 // Network first, cache as offline fallback. Keeps dev iterations fresh while the app still opens offline.
-const CACHE = "ampy-v1";
+const CACHE = "ampy-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(
